@@ -209,3 +209,82 @@ section[id]{scroll-margin-top:72px}
   .campaign-hero h1{font-size:clamp(2.5rem,9.3vw,4.4rem)}
   .campaign-case,.partner-options{grid-template-columns:1fr}
 }
+
+.compact-section,.compact-team,.compact-footer{
+  padding-inline:max(var(--pad),clamp(24px,5vw,72px));
+}
+.compact-section,.compact-team{padding-block:clamp(3rem,6.5vw,6.5rem)}
+.compact-section[id],.compact-team[id],#vera,#preparation,#olympic{scroll-margin-top:90px}
+.compact-section h2,.compact-team .team-intro h2{
+  max-width:20ch;
+  margin:0;
+  font-size:clamp(2.15rem,4.7vw,4.65rem);
+  line-height:1;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+  text-transform:none;
+}
+.compact-section a:focus-visible,.compact-footer a:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:4px;
+}
+.compact-section a:not(.button),.compact-footer a:not(.brand){text-underline-offset:.2em}
+.camp-focus{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(1.75rem,5vw,5rem);
+}
+.camp-copy>p:not(.camp-label),.compact-family>p{max-width:62ch}
+.camp-label{margin:0 0 .85rem;font-weight:800}
+.camp-copy .button{margin-top:.45rem}
+.camp-coaches{
+  border-top:4px solid var(--red);
+  padding:clamp(1.25rem,3vw,2.4rem);
+  background:var(--ink);
+  color:#fff;
+}
+.camp-coaches h3{margin:0;color:var(--acid);font-size:clamp(1.15rem,2.1vw,1.65rem)}
+.camp-coaches dl{margin:1rem 0 0}
+.camp-coaches dl>div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid #6f6f6a}
+.camp-coaches dt{font-weight:800}
+.camp-coaches dd{margin:.25rem 0 0;color:var(--silver)}
+.training-plan,.compact-family{border-top:1px solid var(--line)}
+.plan-steps,.story-gallery{
+  display:grid;
+  gap:clamp(.85rem,2.5vw,2.5rem);
+  margin:clamp(1.4rem,3vw,2.5rem) 0 0;
+}
+.plan-steps{grid-template-columns:repeat(4,minmax(0,1fr));padding:0;list-style:none}
+.plan-steps li{border-top:2px solid var(--ink);padding-top:.75rem}
+.plan-steps span,.plan-note{color:var(--muted);font-size:.875rem}
+.plan-steps h3{margin:.4rem 0 0;font-size:clamp(1.1rem,1.8vw,1.5rem)}
+.plan-steps p{margin:.25rem 0 0}
+.story-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+.story-gallery figure{margin:0}
+.story-gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.story-gallery figure:nth-child(3) img{object-position:center 25%}
+.story-gallery figcaption{margin-top:.45rem;font-size:.9rem;font-weight:700}
+.compact-team .team-intro{display:block}
+.compact-team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(1.4rem,3vw,2.5rem)}
+.compact-team .team-person{min-height:0;padding:clamp(1rem,3vw,2rem);border-bottom:0}
+.compact-team .team-person>span{display:none}
+.compact-team .team-person h3{margin:0 0 .8rem;font-size:clamp(1.6rem,3.8vw,3rem);line-height:1}
+.compact-team .team-person p{margin:0;font-size:1rem}
+.compact-footer{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.75rem 1.5rem;
+  padding-block:1.5rem;
+  border-top:1px solid #555;
+}
+.compact-footer p{margin:0 0 0 auto;color:var(--silver);font-size:.875rem}
+
+@media(max-width:760px){
+  .compact-section,.compact-team,.compact-footer{padding-inline:20px}
+  .camp-focus,.plan-steps,.compact-team .team-grid{grid-template-columns:1fr}
+  .compact-team .team-person{border-right:0}
+  .compact-team .team-person+.team-person{border-top:1px solid #555}
+  .story-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
