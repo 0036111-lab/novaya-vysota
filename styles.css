@@ -96,3 +96,116 @@ footer{padding:clamp(4rem,8vw,8rem) var(--pad) 2rem;background:var(--ink);color:
 @media(max-width:1000px){.team-intro{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr;margin-top:3rem}.team-person{min-height:430px;border-right:0;border-bottom:1px solid #555}.team-person:last-child{border-bottom:0}.team-person h3{font-size:clamp(3.2rem,12vw,5.5rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}.story-photo img{transform:none}.hero-media video{display:none}.hero-media{background:url('assets/vera-air.jpg') center/cover}}
 section[id]{scroll-margin-top:72px}
+
+.campaign-hero,.campaign-case,.partner-offer{
+  --campaign-gutter:max(var(--pad),clamp(24px,5vw,72px));
+  padding-inline:var(--campaign-gutter);
+}
+.campaign-hero{
+  align-items:center;
+  padding-block:clamp(6.5rem,10vw,9rem) clamp(4rem,7vw,6rem);
+}
+.campaign-hero .hero-media video{justify-self:end;width:min(66vw,1100px)}
+.campaign-hero .hero-shade{
+  background:linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.72) 42%,rgba(0,0,0,.15) 86%),
+    linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%);
+}
+.campaign-label{margin:0 0 1.15rem;color:var(--acid);font-weight:700}
+.campaign-hero h1{
+  font-size:clamp(2.5rem,6.7vw,7rem);
+  line-height:.97;
+  letter-spacing:-.055em;
+  text-transform:none;
+}
+.campaign-hero h1 span{
+  display:block;
+  margin-top:.3em;
+  color:inherit;
+  font-size:.62em;
+  letter-spacing:-.035em;
+}
+.campaign-hero .hero-lead{max-width:37rem;margin:1.55rem 0}
+.campaign-hero .button-accent,.partner-offer .button-accent{color:var(--ink)}
+.campaign-hero a:focus-visible,.campaign-case a:focus-visible,.partner-offer a:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:4px;
+}
+
+.campaign-case[id],.partner-offer[id]{scroll-margin-top:90px}
+.campaign-case,.partner-offer{padding-block:clamp(3.75rem,7.5vw,7.5rem)}
+.campaign-case{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(2rem,4vw,4rem);
+  align-items:start;
+}
+.campaign-case h2,.partner-offer h2{
+  margin:0;
+  max-width:18ch;
+  font-size:clamp(2.2rem,5.25vw,5.5rem);
+  line-height:.98;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.campaign-case-copy p,.partner-intro{
+  max-width:58ch;
+  margin:1.2rem 0 0;
+  font-size:clamp(1rem,1.4vw,1.22rem);
+}
+.campaign-case a,.partner-actions>a:not(.button){text-underline-offset:.2em}
+.campaign-results{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1rem,3vw,2.4rem);
+  margin:0;
+}
+.campaign-results>div{
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+  padding-top:.8rem;
+  border-top:3px solid var(--ink);
+}
+.campaign-results dt{font-weight:700}
+.campaign-results dd{margin:0}
+.campaign-result-number{
+  order:-1;
+  font-size:clamp(2.5rem,6.5vw,6.5rem);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.07em;
+}
+.campaign-results a,.campaign-flag{font-size:.875rem}
+.campaign-flag{
+  grid-column:1/-1;
+  max-width:92ch;
+  margin:0;
+  padding-top:1rem;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+}
+
+.partner-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1.6rem,4vw,4rem);
+  margin:2rem 0;
+}
+.partner-options article{padding-top:1rem;border-top:1px solid #6f6f6a}
+.partner-options h3{margin:0;color:var(--acid);font-size:clamp(1.18rem,2.2vw,1.75rem)}
+.partner-options ul{margin:.8rem 0 0;padding-left:1.15em}
+.partner-options li+li{margin-top:.35rem}
+.partner-options p{max-width:50ch;margin:1rem 0 0;color:var(--silver)}
+.partner-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.4rem}
+
+@media(max-width:760px){
+  .campaign-hero,.campaign-case,.partner-offer{padding-inline:20px}
+  .campaign-hero{align-items:flex-end;padding-block:6rem 3rem}
+  .campaign-hero .hero-media video{width:100%}
+  .campaign-hero .hero-shade{
+    background:linear-gradient(0deg,rgba(0,0,0,.96),rgba(0,0,0,.79) 49%,rgba(0,0,0,.16)),
+      linear-gradient(180deg,rgba(0,0,0,.50),transparent 30%);
+  }
+  .campaign-hero h1{font-size:clamp(2.5rem,9.3vw,4.4rem)}
+  .campaign-case,.partner-options{grid-template-columns:1fr}
+}
